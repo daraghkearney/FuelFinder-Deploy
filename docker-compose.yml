@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:17-alpine
+    env_file: ./.env
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - labnet
+    restart: unless-stopped
+
+  login-service:
+    image: ghcr.io/jamesdonnellan/fuelfinderjd-userservice/app:latest
+    env_file: ./.env
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    networks:
+      - labnet
+    restart: unless-stopped
+
+  fuelstation-service:
+    image: ghcr.io/daraghkearney/fuelfinder-stations/app:latest
+    env_file: ./.env
+    depends_on:
+      - db
+      - login-service
+    ports:
+      - "8081:8081"
+    networks:
+      - labnet
+    restart: unless-stopped
+
+  location-service:
+    image: ghcr.io/aaronpowderly/fuelfinderap-locationsearchservice/app:latest
+    env_file: ./.env
+    depends_on:
+      - db
+      - fuelstation-service
+    ports:
+      - "8083:8083"
+    networks:
+      - labnet
+    restart: unless-stopped
+
+  compareprice-service:
+    image: ghcr.io/g00435965/comparepriceskm/app:latest
+    env_file: ./.env
+    depends_on:
+      - db
+      - location-service
+    ports:
+      - "8082:8082"
+    networks:
+      - labnet
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  labnet:
