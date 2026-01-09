@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
   login-service:
-    image: ghcr.io/jamesdonnellan/fuelfinderjd-userservice/app:latest
+    image: ghcr.io/jamesdonnellan/fuelfinderjd-userservice/app:e918e7cbade688df820e2432048fe477d0bd9a07
     env_file: ./.env
     depends_on:
       - db
@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
 
   fuelstation-service:
-    image: ghcr.io/daraghkearney/fuelfinder-stations/app:latest
+    image: ghcr.io/daraghkearney/fuelfinder-stations/app:1b3b53e043541bc349aec9a64f9bb282c1c2a39a
     env_file: ./.env
     depends_on:
       - db
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
 
   location-service:
-    image: ghcr.io/aaronpowderly/fuelfinderap-locationsearchservice/app:latest
+    image: ghcr.io/aaronpowderly/fuelfinderap-locationsearchservice/app:6d8130c4c0ca3dd7060faf5bcb6e0cf9e07ccb17
     env_file: ./.env
     depends_on:
       - db
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
 
   compareprice-service:
-    image: ghcr.io/g00435965/comparepriceskm/app:latest
+    image: ghcr.io/g00435965/comparepriceskm/app:0ced9859fb1391504b2157a1978ced0ae1cc66a1
     env_file: ./.env
     depends_on:
       - db
@@ -62,3 +62,4 @@ volumes:
 
 networks:
   labnet:
+
